@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Награда — Pihra Games</title>
+<meta name="description" content="Награда за прохождение мини-игры «Муравей-бегун» от Pihra Games.">
+<meta name="theme-color" content="#090a1e">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/img/mark.svg">
+<link rel="preload" href="assets/fonts/press-start-2p-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  /* до первой отрисовки: метка «есть JS», язык и открыта ли награда */
+  (function () {
+    var r = document.documentElement;
+    r.className += ' js';
+    try {
+      if (localStorage.getItem('pihra-claude.lang') === 'en') r.lang = 'en';
+      if (localStorage.getItem('pihra-claude.won') === '1') r.className += ' won';
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body class="reward-page" data-title="r.title">
+
+<header class="bar">
+  <a class="brand" href="index.html" data-i18n-label="r.back" aria-label="На главную">
+    <img src="assets/img/mark.svg" width="90" height="90" alt="">
+    <span class="brand-word"><img src="assets/img/wordmark.svg" width="188" height="56" alt="Pihra"><b>Games</b></span>
+  </a>
+  <div class="tools">
+    <div class="lang" role="group" data-i18n-label="lang" aria-label="Язык">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="icon-btn" data-link="x" href="https://x.com/pihra999" target="_blank" rel="noopener noreferrer" data-i18n-label="xlabel" aria-label="Pihra Games в X (Twitter)">
+      <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v2h1v1h1v1h1v1H6V7H5V6H3v1H2v1H0V7h1V6h1V5h1V3H2V2H1V1H0z"/></svg>
+    </a>
+  </div>
+</header>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<main class="reward">
+
+  <!-- награда закрыта: игру ещё не прошли -->
+  <section class="card night locked">
+    <p class="tag" data-i18n="r.lockTag">Награда закрыта</p>
+    <h1 data-i18n="r.lockH">Сначала пройди игру</h1>
+    <p data-i18n="r.lockP">Награда откроется, когда муравей пройдёт все три уровня мини-игры у костра.</p>
+    <div class="actions">
+      <a class="btn primary" href="index.html#play">
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h1v1h1v1h1v2H5v1H4v1H3v1H1z"/></svg>
+        <span data-i18n="r.play">Играть</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 1 · поздравление -->
+  <section class="card night congrats">
+    <p class="tag" data-i18n="r.tag">Игра пройдена</p>
+    <h1 data-i18n="r.h">Поздравляю!</h1>
+    <p class="r-text" data-i18n="r.p">Ты прошёл «Муравья-бегуна»: утро, закат на ветке и ночь. Муравей дома, оса осталась ни с чем. Спасибо, что сыграл в мою игру!</p>
+    <p class="score"><span data-i18n="r.score">Твоё время</span> <b id="r-time">—</b> <span data-i18n="r.points">Очки</span> <b id="r-score">0</b></p>
+    <p class="eat-row" id="r-eat" hidden><span class="food-label" data-i18n="r.eat">Съедено по пути:</span> <span class="food-line" id="r-eat-line"></span></p>
+  </section>
+
+  <!-- на узком экране подарок и «Что дальше» — вкладки (assets/js/reward.js) -->
+  <div class="r-tabs" role="tablist" data-i18n-label="r.tabs" aria-label="Разделы">
+    <button type="button" role="tab" id="t-gift" aria-controls="p-gift" aria-selected="true">
+      <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 1h2v1h2V1h2v2h1v2H7v3H1V5H0V3h1zM1 4v1h2V4zM5 4v1h2V4zM2 5v2h1V5zM5 5v2h1V5z"/></svg>
+      <span data-i18n="r.tabGift">Подарок</span>
+    </button>
+    <button type="button" role="tab" id="t-next" aria-controls="p-next" aria-selected="false" tabindex="-1">
+      <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v2h1v1h1v1h1v1H6V7H5V6H3v1H2v1H0V7h1V6h1V5h1V3H2V2H1V1H0z"/></svg>
+      <span data-i18n="r.tabNext">Что дальше</span>
+    </button>
+  </div>
+
+  <!-- 2 · подарок -->
+  <section class="card gift" id="p-gift">
+    <canvas id="r-book" width="64" height="56" aria-hidden="true"></canvas>
+    <div>
+      <p class="tag" data-i18n="r.giftTag">Мой подарок</p>
+      <h2 data-i18n="r.giftH">Подарок для тебя</h2>
+      <p data-i18n="r.giftP">Я готовлю для тебя подарок — скорее всего, это будет книга. Загляни сюда чуть позже: здесь появится кнопка, чтобы его забрать.</p>
+      <!-- когда подарок будет готов: заменить на <a class="btn primary" href="ссылка на подарок"> -->
+      <span class="btn soon" aria-disabled="true">
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h4v1h1v2h1v5H0V3h1V1h1zM2 1v2h4V1zM3 4v2h2V4z"/></svg>
+        <span data-i18n="r.soon">Скоро</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- 3 · призыв -->
+  <section class="card night cta" id="p-next">
+    <p class="tag" data-i18n="r.ctaTag">Что дальше</p>
+    <h2 data-i18n="r.ctaH">Будь с Pihra Games</h2>
+    <p data-i18n="r.ctaP">Подпишись на меня в X — там я рассказываю, как делаю игры, делюсь полезными фишками, новостями, раздаю призы и в целом формирую сообщество единомышленников. Также там можно следить за моими проектами.</p>
+    <div class="actions">
+      <a class="btn primary" data-link="x" href="https://x.com/pihra999" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v2h1v1h1v1h1v1H6V7H5V6H3v1H2v1H0V7h1V6h1V5h1V3H2V2H1V1H0z"/></svg>
+        <span data-i18n="r.follow">Подписаться в X</span>
+      </a>
+      <a class="btn" href="index.html#ch3">
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 1h8v6H0zM1 2v4h6V2zM2 3h1v1h1v1H2zM5 4h1v1H5z"/></svg>
+        <span data-i18n="r.projects">Мои проекты</span>
+      </a>
+    </div>
+    <p class="foot"><a href="index.html#play" data-i18n="r.again">Сыграть ещё раз</a> · <span data-i18n="c5.foot">© 2026 Pihra Games</span></p>
+  </section>
+</main>
+
+<script src="assets/js/refsky.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/board.js"></script>
+<script src="assets/js/reward.js"></script>
+</body>
+</html>

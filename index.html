@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pihra Games — студия одного разработчика</title>
+<meta name="description" content="Pihra Games — студия разработчика-одиночки. Пройди путь с муравьём, загляни в проекты и сыграй в мини-игру у костра.">
+<meta name="theme-color" content="#62aee6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pihra Games">
+<meta property="og:title" content="Pihra Games — студия одного разработчика">
+<meta property="og:description" content="Пройди путь с муравьём, загляни в проекты и сыграй в мини-игру у костра.">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@pihra999">
+<link rel="icon" type="image/svg+xml" href="assets/img/mark.svg">
+<link rel="preload" href="assets/fonts/press-start-2p-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  /* до первой отрисовки: метка «есть JS» и сохранённый язык */
+  (function () {
+    var r = document.documentElement;
+    r.className += ' js';
+    try { if (localStorage.getItem('pihra-claude.lang') === 'en') r.lang = 'en'; } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#ch5" data-i18n="skip">Сразу к костру и игре</a>
+
+<header class="bar">
+  <a class="brand" href="#ch0" data-goto="0">
+    <img src="assets/img/mark.svg" width="90" height="90" alt="">
+    <span class="brand-word"><img src="assets/img/wordmark.svg" width="188" height="56" alt="Pihra"><b>Games</b></span>
+  </a>
+
+  <nav class="route" data-i18n-label="nav" aria-label="Главы">
+    <ol>
+      <li><a href="#ch0" data-goto="0"><i></i><span data-i18n="nav.0">Старт</span></a></li>
+      <li><a href="#ch1" data-goto="1"><i></i><span data-i18n="nav.1">Кто я</span></a></li>
+      <li><a href="#ch2" data-goto="2"><i></i><span data-i18n="nav.2">Что умею</span></a></li>
+      <li><a href="#ch3" data-goto="3"><i></i><span data-i18n="nav.3">Проекты</span></a></li>
+      <li><a href="#ch4" data-goto="4"><i></i><span data-i18n="nav.4">Квест</span></a></li>
+      <li><a href="#ch5" data-goto="5"><i></i><span data-i18n="nav.5">Костёр</span></a></li>
+    </ol>
+  </nav>
+
+  <div class="tools">
+    <div class="lang" role="group" data-i18n-label="lang" aria-label="Язык">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="icon-btn" data-link="x" href="https://x.com/pihra999" target="_blank" rel="noopener noreferrer" data-i18n-label="xlabel" aria-label="Pihra Games в X (Twitter)">
+      <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v2h1v1h1v1h1v1H6V7H5V6H3v1H2v1H0V7h1V6h1V5h1V3H2V2H1V1H0z"/></svg>
+    </a>
+  </div>
+</header>
+
+<canvas id="world" aria-hidden="true"></canvas>
+
+<main class="chapters">
+
+  <!-- 00 · старт -->
+  <section class="panel hero" id="ch0" data-ch="0">
+    <h1 class="sr-only">Pihra Games</h1>
+    <p class="lead" data-i18n="h0.lead">Привет! Я Архип, соло-разработчик игр. Прокрути вниз — пройдём этот путь вместе с муравьём: расскажу, как тут всё устроено, чем я занимаюсь и что умею делать.</p>
+    <p class="cue" aria-hidden="true"><span data-i18n="h0.cue">Крути вниз</span>
+      <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2z"/></svg>
+    </p>
+  </section>
+
+  <!-- 01 · кто я: тот самый текстовый блок -->
+  <section class="panel" id="ch1" data-ch="1">
+    <div class="card dialog">
+      <p class="tag" data-i18n="c1.tag">01 · Кто я</p>
+      <h2 data-i18n="c1.h">Я делаю игры сам</h2>
+      <p data-i18n="c1.p">Pihra Games — моя игровая студия. Сам придумываю идеи, пишу код и рисую. Моя цель — вырасти в настоящую студию <b>Pihra Games</b> и создавать игры, в которые будут играть миллионы игроков. Если ты тоже любишь создавать игры, присоединяйся — вот <a data-link="x" target="_blank" rel="noopener">моя страница в X</a>.</p>
+    </div>
+  </section>
+
+  <!-- 02 · что умею -->
+  <section class="panel" id="ch2" data-ch="2">
+    <div class="card">
+      <p class="tag" data-i18n="c2.tag">02 · Что умею</p>
+      <h2 data-i18n="c2.h">Вся команда — я</h2>
+      <p data-i18n="c2.p">Пока я совмещаю все роли: сюжет, код, графика, звук и поиск ошибок. Всё это безумно интересно, и я учусь у каждой роли.</p>
+      <ul class="skills">
+        <li><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 1h1v1H2v1H1v2h1v1h1v1H2V6H1V5H0V3h1V2h1zM5 1h1v1h1v1h1v2H7v1H6v1H5V6h1V5h1V3H6V2H5z"/></svg><span data-i18n="c2.s1">Код</span></li>
+        <li><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 0h3v3H0zM5 0h3v3H5zM0 5h3v3H0zM5 5h3v3H5z"/></svg><span data-i18n="c2.s2">Пиксель-арт</span></li>
+        <li><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2h6v1h1v3H7v1H5V6H3v1H1V6H0V3h1zM2 3v1H1v1h1v1h1V5h1V4H3V3zM5 3v1h1V3zM6 4v1h1V4z"/></svg><span data-i18n="c2.s3">Геймдизайн</span></li>
+        <li><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M3 0h5v6H7v1H5V6h2V2H4v5H3v1H1V7H0V6h1V5h2z"/></svg><span data-i18n="c2.s4">Звук</span></li>
+        <li><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 0h1v1h2V0h1v2h1v1H6v1h2v1H6v1h1v1H6v1H2V7H1V6h1V5H0V4h2V3H1V2h1z"/></svg><span data-i18n="c2.s5">Ловля багов</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 · проекты -->
+  <section class="panel" id="ch3" data-ch="3">
+    <div class="card">
+      <p class="tag" data-i18n="c3.tag">03 · Проекты</p>
+      <h2 data-i18n="c3.h">Над чем работаю</h2>
+      <div class="slots">
+        <article class="slot">
+          <svg class="art" viewBox="0 0 32 24" shape-rendering="crispEdges" aria-hidden="true">
+            <rect width="32" height="24" fill="#3a1f2e"/>
+            <rect y="19" width="32" height="5" fill="#4a3a2c"/>
+            <rect y="19" width="32" height="1" fill="#7a6a4c"/>
+            <path fill="#e8d9a0" d="M25 3h2v2h-2z"/>
+            <path fill="#8a7f9c" d="M4 8h2v1h1V8h2v1h1V8h2v3h-1v8H5v-8H4z"/>
+            <path fill="#b9b0cc" d="M5 11h1v8H5z"/>
+            <path fill="#ffd23f" d="M7 13h2v2H7z"/>
+            <path fill="#1b1530" d="M7 16h2v3H7z"/>
+            <path fill="#7fbf5a" d="M17 11h3v3h-3zM14 14h3v1h-3zM20 14h2v1h-2z"/>
+            <path fill="#1b1530" d="M17 12h1v1h-1zM19 12h1v1h-1z"/>
+            <path fill="#4a6aa0" d="M17 14h3v3h-3z"/>
+            <path fill="#2f3f66" d="M17 17h1v2h-1zM19 17h1v2h-1z"/>
+            <path fill="#7fbf5a" d="M25 13h3v3h-3zM23 16h2v1h-2z"/>
+            <path fill="#1b1530" d="M25 14h1v1h-1zM27 14h1v1h-1z"/>
+            <path fill="#4a6aa0" d="M25 16h3v2h-3z"/>
+            <path fill="#2f3f66" d="M25 18h1v1h-1zM27 18h1v1h-1z"/>
+          </svg>
+          <div>
+            <h3>Defense 2 boss</h3>
+            <p class="status" data-i18n="c3.status">В разработке</p>
+            <p data-i18n="c3.p2">Зомби атакуют башни. Кто спасётся, тот спасётся. Название рабочее — новости буду выкладывать в X.</p>
+            <a class="link" data-link="project" href="https://x.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="c3.link">Следить за игрой</span> ↗</a>
+          </div>
+        </article>
+        <article class="slot empty">
+          <span class="plus" aria-hidden="true">+</span>
+          <div>
+            <h3 data-i18n="c3.next">Следующая игра</h3>
+            <p data-i18n="c3.soon">Слот свободен — скоро</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · квест -->
+  <section class="panel" id="ch4" data-ch="4">
+    <div class="card">
+      <p class="tag" data-i18n="c4.tag">04 · Главный квест</p>
+      <h2 data-i18n="c4.h">Основать студию</h2>
+      <ol class="quest">
+        <li class="done"><span data-i18n="c4.q0">Создать сайт</span></li>
+        <li class="done"><span data-i18n="c4.q5">Создать аккаунт в соцсетях</span></li>
+        <li class="done"><span data-i18n="c4.q1">Придумать название студии — Pihra Games</span></li>
+        <li class="now"><span data-i18n="c4.q2">Сделать первую игру — в процессе</span></li>
+        <li><span data-i18n="c4.q3">Выпустить её</span></li>
+        <li><span data-i18n="c4.q4">Собрать команду</span></li>
+      </ol>
+      <p class="prog-label"><span data-i18n="c4.prog">Прогресс квеста</span> <b>50%</b></p>
+      <div class="prog" role="img" aria-label="50%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- 05 · костёр -->
+  <section class="panel finale" id="ch5" data-ch="5">
+    <div class="card night main">
+      <p class="tag" data-i18n="c5.tag">05 · Привал</p>
+      <h2 data-i18n="c5.h">Ты дошёл до конца</h2>
+      <p data-i18n="c5.p">Первое знакомство пройдено! Подписывайся на мои соцсети и сыграй в мини-игру про приключения муравья: после финиша тебя ждёт подарок, который поможет и тебе создавать игры.</p>
+      <div class="actions">
+        <button type="button" class="btn primary" data-play>
+          <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h1v1h1v1h1v2H5v1H4v1H3v1H1z"/></svg>
+          <span data-i18n="c5.play">Играть</span>
+        </button>
+        <a class="btn" data-link="x" href="https://x.com/pihra999" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v2h1v1h1v1h1v1H6V7H5V6H3v1H2v1H0V7h1V6h1V5h1V3H2V2H1V1H0z"/></svg>
+          <span data-i18n="c5.x">Pihra Games в X</span>
+        </a>
+        <button type="button" class="btn board-toggle" data-board aria-controls="board">
+          <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h6v1h1v2H7v1H6v1H5v1h1v1h1v1H1V7h1V6h1V5H2V4H1V3H0V1h1zM1 1v2h1V1zM6 1v2h1V1z"/></svg>
+          <span data-i18n="b.open">Доска побед</span>
+        </button>
+      </div>
+      <p class="foot"><span data-i18n="c5.foot">© 2026 Pihra Games</span> · <a href="#ch0" data-goto="0" data-i18n="c5.top">В начало пути</a></p>
+    </div>
+
+    <!-- доска побед: заполняет assets/js/board.js -->
+    <div class="card night board" id="board">
+      <p class="tag" data-i18n="b.tag">Доска побед</p>
+      <h2 data-i18n="b.h">Кто уже прошёл игру</h2>
+      <p class="board-p" data-i18n="b.p">Все, кто прошёл игру. Очки — за время: чем быстрее забег, тем их больше.</p>
+      <div class="board-table" id="board-table"></div>
+      <div class="board-me" id="board-me" hidden>
+        <p id="board-me-text"></p>
+        <p class="food-line" id="board-me-food"></p>
+        <p class="share-label" data-i18n="b.share">Поделиться результатом</p>
+        <div class="share-row" id="board-share"></div>
+      </div>
+      <button type="button" class="btn board-toggle" data-board aria-controls="board">
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 1h1v1H3v1h5v2H3v1h1v1H3V6H2V5H1V4H0V3h1V2h1V1z"/></svg>
+        <span data-i18n="b.back">Назад</span>
+      </button>
+    </div>
+  </section>
+</main>
+
+<!-- облачко над муравьём у костра: тоже открывает игру -->
+<button type="button" class="launch" id="launch" data-i18n-label="rk.label" aria-label="Запустить ракету" hidden><svg width="12" height="12" viewBox="0 0 6 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h2v1h1v3H4v1h1v1H1V5h1V4H1V1h1z"/></svg><span data-i18n="rk.btn">Старт</span></button>
+<button type="button" class="say" id="say" data-play hidden><span data-i18n="c5.say">Давай играть!</span></button>
+
+<div class="track" aria-hidden="true"></div>
+
+<!-- мини-игра -->
+<dialog class="game" id="game" aria-labelledby="game-title">
+  <div class="game-top">
+    <h2 id="game-title" data-i18n="g.title">Муравей-бегун</h2>
+    <p class="hud">
+      <span><span data-i18n="g.lvl">Уровень</span> <b id="g-level">1/3</b></span>
+      <span class="timer"><span data-i18n="g.time">Время</span> <b id="g-time">0:30</b></span>
+      <span><span data-i18n="g.score">Забег</span> <b id="g-score">0:00.0</b></span>
+      <span><span data-i18n="g.best">Рекорд</span> <b id="g-best">—</b></span>
+    </p>
+    <div class="game-tools">
+      <button type="button" class="icon-btn" id="g-help" data-i18n-label="g.help" aria-label="Как играть">
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h4v1h1v3H6v1H5v1H3V4h1V3h1V1H3v1H1V1h1zM3 7h2v1H3z"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="g-pause" data-i18n-label="g.pause" aria-label="Пауза">
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 1h2v6H1zM5 1h2v6H5z"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="g-sound" aria-pressed="true" data-i18n-label="g.sound" aria-label="Звук">
+        <svg class="snd-on" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 1h1v6H3V6H2V5H0V3h2V2h1zM5 2h1v1H5zM6 3h1v2H6zM5 5h1v1H5z"/></svg>
+        <svg class="snd-off" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 1h1v6H3V6H2V5H0V3h2V2h1zM5 3h1v1h1V3h1v1H7v1h1v1H7V5H6v1H5V5h1V4H5z"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="g-close" data-i18n-label="g.close" aria-label="Закрыть игру">
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h2v1h1v1h2V1h1V0h2v2H7v1H6v2h1v1h1v2H6V7H5V6H3v1H2v1H0V6h1V5h1V3H1V2H0z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="screen" id="g-screen">
+    <canvas id="game-canvas" role="img" data-i18n-label="g.canvas" aria-label="Игра «Муравей-бегун»"></canvas>
+    <p class="toast" id="g-toast" aria-live="polite"></p>
+    <div class="overlay" id="g-overlay">
+      <div class="howto" id="g-howto">
+        <h3 data-i18n="g.howT">Как играть</h3>
+        <p class="h-lead" data-i18n="g.lead">Беги, пока не кончится таймер, и перепрыгивай всё, что на пути.</p>
+        <!-- главное — крупно: как управлять муравьём -->
+        <div class="ctrl">
+          <div class="ctrl-card">
+            <div class="ctrl-keys"><kbd data-i18n="g.kSpace">Пробел</kbd><kbd>↑</kbd><kbd data-i18n="g.kTap">тап</kbd></div>
+            <b data-i18n="g.cJump">Прыжок</b>
+            <small data-i18n="g.cJumpS">нажми один раз</small>
+          </div>
+          <div class="ctrl-card">
+            <div class="ctrl-keys"><kbd class="long" data-i18n="g.kHold">держи</kbd></div>
+            <b data-i18n="g.cHigh">Прыжок выше</b>
+            <small data-i18n="g.cHighS">чем дольше держишь — тем выше</small>
+          </div>
+        </div>
+        <!-- подробности — по нажатию -->
+        <details class="rules">
+          <summary data-i18n="g.more">Все правила и препятствия</summary>
+          <div class="rules-body">
+        <p class="goal" data-i18n="g.goal">Помоги муравью добежать домой, в муравейник.</p>
+        <ul class="keys">
+          <li><kbd>P</kbd><span data-i18n="g.kPause">пауза</span><kbd>Esc</kbd><span data-i18n="g.kExit">выход</span><kbd>?</kbd><span data-i18n="g.kHelp">это окно</span></li>
+        </ul>
+        <ul class="legend">
+          <li><canvas data-ico="rock" width="78" height="30"></canvas><span data-i18n="g.lRock">Камень, шишка, палка — перепрыгни</span></li>
+          <li><canvas data-ico="hole" width="56" height="26"></canvas><span data-i18n="g.lHole">Ямка — перепрыгни, а то провалишься</span></li>
+          <li><canvas data-ico="wasp" width="34" height="22"></canvas><span data-i18n="g.lWasp">Оса — не прыгай</span></li>
+          <li><canvas data-ico="spider" width="32" height="28"></canvas><span data-i18n="g.lSpider">Паук — беги, пока он наверху</span></li>
+          <li><canvas data-ico="food" width="52" height="20"></canvas><span data-i18n="g.lFood">Ягоды и боровик — минус 0,3 с от времени забега</span></li>
+          <li><canvas data-ico="fruit" width="52" height="20"></canvas><span data-i18n="g.lFruit">Яблоко и лимон — быстрее, мухомор — медленнее</span></li>
+          <li><canvas data-ico="water" width="54" height="26"></canvas><span data-i18n="g.lWater">Ручей — держи прыжок подольше</span></li>
+          <li><canvas data-ico="lion" width="46" height="40"></canvas><span data-i18n="g.lLion">Муравьиный лев — ямка задрожала, прыгай</span></li>
+          <li class="wide"><canvas data-ico="chase" width="54" height="32"></canvas><span data-i18n="g.lChase">Оса-погоня (уровень 2) — мигает «!» — прыгай</span></li>
+        </ul>
+          </div>
+        </details>
+      </div>
+      <div class="msg" id="g-msg">
+        <h3 id="g-ov-title">Муравей-бегун</h3>
+        <p id="g-ov-text"></p>
+        <p class="record" id="g-record" hidden data-i18n="g.record">Новый рекорд!</p>
+        <p class="eat-row" id="g-eat" hidden><span class="food-label" data-i18n="g.eatT">Съедено за забег:</span> <span class="food-line" id="g-eat-line"></span></p>
+        <p class="next-up" id="g-ov-next" hidden></p>
+      </div>
+      <form class="sign" id="g-sign" hidden novalidate>
+        <label for="g-nick" data-i18n="g.signL">Впиши ник — и попадёшь на доску побед у костра</label>
+        <div class="sign-row">
+          <input id="g-nick" name="nick" type="text" maxlength="16" autocomplete="nickname" spellcheck="false" data-i18n-ph="g.signPh" placeholder="Твой ник" required>
+          <button type="submit" class="btn primary" data-i18n="g.signB">Записать</button>
+        </div>
+        <p class="sign-err" id="g-sign-err" hidden data-i18n="g.signErr" role="alert">Ник — от 2 до 16 символов</p>
+      </form>
+      <div class="shared" id="g-shared" hidden>
+        <p id="g-place"></p>
+        <div class="share-row" id="g-share"></div>
+      </div>
+      <a class="btn primary" id="g-reward" href="reward.html" hidden>
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 1h2v1h2V1h2v2h1v2H7v3H1V5H0V3h1zM1 4v1h2V4zM5 4v1h2V4zM2 5v2h1V5zM5 5v2h1V5z"/></svg>
+        <span data-i18n="g.reward">Забрать награду</span>
+      </a>
+      <button type="button" class="btn primary" id="g-start"><span id="g-start-label">Понятно, играть!</span></button>
+    </div>
+  </div>
+  <p class="game-hint" data-i18n="g.hint">Пробел, ↑ или тап — прыжок. Держи дольше — прыжок выше. P — пауза.</p>
+</dialog>
+
+<script src="assets/js/refsky.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/board.js"></script>
+<script src="assets/js/rocket.js"></script>
+<script src="assets/js/walk.js"></script>
+<script src="assets/js/game.js"></script>
+</body>
+</html>
