@@ -433,9 +433,7 @@ kbd {
 .gift { display: grid; grid-template-columns: 128px 1fr; gap: 20px; align-items: start; }
 .gift canvas { width: 128px; height: 112px; image-rendering: pixelated; animation: bob 1.4s steps(2) infinite; }
 .gift .tag { margin-bottom: 12px !important; }
-.btn.soon { cursor: not-allowed; background: var(--paper-2); color: var(--ink-2); border-style: dashed; box-shadow: none; margin-top: 6px; }
-.btn.soon:hover { background: var(--paper-2); }
-.btn.soon:active { transform: none; }
+.gift-dl { margin-top: 14px; }
 .reward .cta .actions { margin-bottom: 18px; }
 .reward .cta .btn.primary { animation: glow 1.6s steps(2) infinite; }
 
@@ -555,6 +553,7 @@ kbd {
   .finale .main .foot { display: none; }
 }
 /* совсем узкие (iPhone SE 1-го поколения, 320 px): короче и текст карточки */
+@media (max-width: 440px) { .reward h1 { font-size: 16px; line-height: 24px; } }
 @media (max-width: 360px) {
   .finale .main > p:not(.foot) { display: none; }
   .finale .actions { margin-bottom: 0; }
