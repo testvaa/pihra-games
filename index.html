@@ -234,6 +234,29 @@
   <div class="screen" id="g-screen">
     <canvas id="game-canvas" role="img" data-i18n-label="g.canvas" aria-label="Игра «Муравей-бегун»"></canvas>
     <p class="toast" id="g-toast" aria-live="polite"></p>
+    <!-- сенсорное управление: большая кнопка прыжка под сценой; показывается только на телефонах и планшетах -->
+    <div class="game-pad" id="g-pad">
+      <button type="button" class="pad-side" id="g-side" data-i18n-label="g.side" aria-label="Перенести кнопку на другую сторону">
+        <svg width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 2h8v2H1zM7 0h1v6H7zM8 1h1v4H8zM9 2h1v2H9zM3 8h8v2H3zM4 6h1v6H4zM3 7h1v4H3zM2 8h1v2H2z"/></svg>
+      </button>
+      <p class="pad-hint" data-i18n="g.padHint">Держишь — прыгаешь выше</p>
+      <button type="button" class="jump-btn" id="g-jump" aria-label="Прыжок" data-i18n-label="g.jumpBtn">
+        <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 1h2v1h1v1h1v1h1v1H7v4H3V5H1V4h1V3h1V2h1z"/></svg>
+        <span data-i18n="g.jumpBtn">Прыжок</span>
+      </button>
+    </div>
+    <!-- первый запуск на сенсорном экране: показываем, куда нажимать -->
+    <div class="coach" id="g-coach" hidden>
+      <div class="coach-card">
+        <div class="coach-row">
+          <p class="coach-t" data-i18n="g.coachT">Это кнопка прыжка</p>
+          <p class="coach-n"><span class="coach-sr" data-i18n="g.coachGo">Бег начнётся через</span><b id="g-coach-n">4</b></p>
+        </div>
+        <p class="coach-p" data-i18n="g.coachP">Нажми — муравей прыгнет. Держи — прыгнет выше. Попробуй!</p>
+      </div>
+      <svg class="coach-arrow" width="48" height="56" viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0d0b1f" d="M4 0h4v6h3v2h-1v1H9v1H8v1H7v1H5v-1H4v-1H3V9H2V8H1V6h3z"/><path fill="#ffd23f" d="M5 1h2v6h3v1H9v1H8v1H7v1H5V10H4V9H3V8H2V7h3z"/></svg>
+    </div>
+
     <div class="overlay" id="g-overlay">
       <div class="howto" id="g-howto">
         <h3 data-i18n="g.howT">Как играть</h3>
@@ -241,7 +264,7 @@
         <!-- главное — крупно: как управлять муравьём -->
         <div class="ctrl">
           <div class="ctrl-card">
-            <div class="ctrl-keys"><kbd data-i18n="g.kSpace">Пробел</kbd><kbd>↑</kbd><kbd data-i18n="g.kTap">тап</kbd></div>
+            <div class="ctrl-keys"><kbd class="k-key" data-i18n="g.kSpace">Пробел</kbd><kbd class="k-key">↑</kbd><kbd class="k-key" data-i18n="g.kTap">тап</kbd><kbd class="k-touch" data-i18n="g.kBtn">кнопка</kbd></div>
             <b data-i18n="g.cJump">Прыжок</b>
             <small data-i18n="g.cJumpS">нажми один раз</small>
           </div>

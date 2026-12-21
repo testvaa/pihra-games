@@ -16,6 +16,7 @@
   var ovRec = $('g-record'), btnStart = $('g-start'), btnLabel = $('g-start-label');
   var btnPause = $('g-pause'), btnSound = $('g-sound'), btnClose = $('g-close'), btnHelp = $('g-help');
   var toast = $('g-toast'), btnReward = $('g-reward'), ovNext = $('g-ov-next');
+  var pad = $('g-pad'), jumpBtn = $('g-jump'), sideBtn = $('g-side'), coachEl = $('g-coach'), coachN = $('g-coach-n');
   var sign = $('g-sign'), nickIn = $('g-nick'), signErr = $('g-sign-err'), shared = $('g-shared'), placeEl = $('g-place'), shareBox = $('g-share');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -40,6 +41,10 @@
   ];
 
   var state = 'intro', raf = 0, last = 0, acc = 0;
+  /* сенсорный режим: большая кнопка прыжка под сценой и подсказка перед первым уровнем */
+  var touch = false, COACH_T = 4, coachT = 0;
+  var coachSeen = P.store.get('coach') === '1' && !/[?&]coach\b/.test(location.search);
+  var padSide = P.store.get('padSide') === 'left' ? 'left' : 'right';
   var lv = 0, L = LEVELS[0];
   var ant, obs, items, parts, hill, dist, cam, speed, elapsed, shake, freeze, antX, lockUntil, isRecord, warned;
   var chase = null, chaseTold = false, deathBy = '', night = 0, evI = 0;
@@ -96,7 +101,11 @@
   /* ---------- размер: целое число экранных пикселей на игровой ---------- */
   function fit() {
     var dpr = window.devicePixelRatio || 1;
-    var w = screen.clientWidth, h = Math.max(200, window.innerHeight - 210);
+    var w = screen.clientWidth, h;
+    if (!touch) h = window.innerHeight - 210;
+    else if (window.matchMedia('(orientation: landscape) and (max-height: 540px)').matches) h = window.innerHeight - 112;   /* кнопка лежит поверх сцены */
+    else h = window.innerHeight - 210 - pad.offsetHeight;                                                               /* кнопка под сценой */
+    h = Math.max(200, h);
     var kk = Math.max(1, Math.round(w * dpr / 512));
     if (GH * kk / dpr > h) kk = Math.max(1, Math.floor(h * dpr / GH));
     GW = A.clamp(Math.floor(w * dpr / kk), 360, 960);
@@ -285,7 +294,7 @@
   function stepAnt(dt) {
     buffer -= dt;
     if (ant.ground) coyote = COYOTE; else coyote -= dt;
-    if (state === 'play' && buffer > 0 && (ant.ground || coyote > 0)) jump();
+    if ((state === 'play' || state === 'coach') && buffer > 0 && (ant.ground || coyote > 0)) jump();
     if (!ant.ground) {
       ant.air = (ant.air || 0) + dt;
       var g = ant.vy < 0 ? (held || ant.air < MIN_HOLD ? G_HOLD : G_CUT) : G_FALL;
@@ -851,7 +860,15 @@
     if (ko && state === 'over') stepKo(dt);
     if (state === 'done' && chase) stepChase(dt, 0);
     for (var oi = 0; obs && oi < obs.length; oi++) if (obs[oi].kick > 0) obs[oi].kick = Math.max(0, obs[oi].kick - dt);
-    if (state === 'play' || state === 'finish') {
+    if (state === 'coach') {
+      /* подсказка: мир стоит, муравей ждёт и прыгает по нажатию — можно попробовать */
+      time += dt; coachT -= dt;
+      acc += dt;
+      while (acc >= STEP) { stepAnt(STEP); acc -= STEP; }
+      var cn = Math.max(1, Math.ceil(coachT));
+      if (coachN.textContent !== String(cn)) coachN.textContent = cn;
+      if (coachT <= 0) endCoach();
+    } else if (state === 'play' || state === 'finish') {
       acc += dt;
       while (acc >= STEP) {
         update(STEP); acc -= STEP;
@@ -861,7 +878,7 @@
     stepParts(dt);
     render();
     hud();
-    if (state === 'play' || state === 'finish' || parts.length || shake > 0 || freeze > 0 || flash > 0 || (ko && ko.t < 4) || slow > 0 || (chase && (chase.mode === 'crash' || chase.mode === 'fall'))) raf = requestAnimationFrame(loop);
+    if (state === 'play' || state === 'finish' || state === 'coach' || parts.length || shake > 0 || freeze > 0 || flash > 0 || (ko && ko.t < 4) || slow > 0 || (chase && (chase.mode === 'crash' || chase.mode === 'fall'))) raf = requestAnimationFrame(loop);
     else last = 0;
   }
   function kick() { if (!raf) raf = requestAnimationFrame(loop); }
@@ -871,7 +888,7 @@
   var ovMode = 'intro';
   var DEATH = { sting: 'g.stungT', water: 'g.waterT', lion: 'g.lionT', hole: 'g.holeT' };
   function overlay(mode) {
-    ovMode = mode;
+    ovMode = mode; dlg.classList.toggle('ov', !!mode);
     screen.classList.toggle('intro', mode === 'intro' || mode === 'win' || mode === 'clear');
     if (!mode) { ov.hidden = true; return; }
     ov.hidden = false;
@@ -933,10 +950,25 @@
   }
 
   function begin() {
-    reset(); state = 'play'; overlay(null);
+    reset(); overlay(null);
+    if (touch && lv === 0 && !coachSeen) return startCoach();
+    state = 'play';
     say(P.t('g.level', { n: lv + 1, name: P.t(L.name) }));
     screen.focus({ preventScroll: true });
     kick();
+  }
+  /* первый запуск на сенсорном экране: 4 секунды показываем кнопку прыжка со стрелкой, потом бег */
+  function startCoach() {
+    state = 'coach'; coachT = COACH_T; coachSeen = true; P.store.set('coach', '1');
+    coachN.textContent = COACH_T;
+    coachEl.hidden = false; dlg.classList.add('coaching');
+    screen.focus({ preventScroll: true });
+    kick();
+  }
+  function hideCoach() { coachEl.hidden = true; dlg.classList.remove('coaching'); }
+  function endCoach() {
+    hideCoach(); state = 'play'; held = false; buffer = 0;
+    say(P.t('g.level', { n: lv + 1, name: P.t(L.name) }));
   }
   function start() {
     if (state === 'over' && performance.now() < lockUntil) return;
@@ -956,7 +988,7 @@
   }
 
   function press() {
-    if (state === 'play') { held = true; buffer = BUFFER; }
+    if (state === 'play' || state === 'coach') { held = true; buffer = BUFFER; }
     else if (state === 'intro' || state === 'over' || state === 'pause' || state === 'clear') start();
   }
   function release() { held = false; }
@@ -967,6 +999,7 @@
   function open() {
     if (P.walk) P.walk.pause();
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    hideCoach(); setTouch(detectTouch() || touch); setSide();
     state = 'intro'; lv = 0; run = 0; cut = 0; eat = {}; chaseTold = false; reset();
     overlay('intro'); fit();
     btnStart.focus({ preventScroll: true });
@@ -974,6 +1007,7 @@
   function close() { if (dlg.open) dlg.close(); }
   dlg.addEventListener('close', function () {
     if (state === 'play') state = 'pause';
+    if (state === 'coach') { state = 'intro'; hideCoach(); }
     stop(); held = false;
     if (P.walk) P.walk.resume();
     var b = document.querySelector('[data-play]'); if (b) b.focus({ preventScroll: true });
@@ -992,7 +1026,7 @@
   dlg.addEventListener('keydown', function (e) {
     if (e.target === nickIn) return;   /* в поле ника клавиши — для текста */
     if (JUMP_KEYS[e.code]) {
-      if (e.target.closest && e.target.closest('.game-tools, summary')) return;   /* пробел на «Все правила» раскрывает список */
+      if (e.target.closest && e.target.closest('.game-tools, summary, .pad-side')) return;   /* пробел на «Все правила» раскрывает список */
       e.preventDefault();
       if (!e.repeat) press();
     } else if (e.code === 'Enter' && state !== 'play' && e.target === btnStart) {
@@ -1041,6 +1075,35 @@
     else if (k === 'food') { ['straw', 'blue', 'rasp', 'bolet'].forEach(function (f, i) { A.drawFood(g, f, 1 + i * 13, gy - 15); }); }
     else if (k === 'fruit') { ['apple', 'lemon', 'amanita'].forEach(function (f, i) { A.drawFood(g, f, 3 + i * 17, gy - 15); }); }
     c.style.width = (c.width * 2) + 'px'; c.style.height = (c.height * 2) + 'px';
+  });
+
+  /* ---------- сенсорное управление ---------- */
+  var mqCoarse = window.matchMedia('(pointer: coarse)');
+  function detectTouch() {
+    return mqCoarse.matches || /[?&]touch\b/.test(location.search) ||
+      (navigator.maxTouchPoints > 0 && window.matchMedia('(any-hover: none)').matches);
+  }
+  function setTouch(on) {
+    if (touch === on) return;
+    touch = on; dlg.classList.toggle('touch', on);
+    if (dlg.open) fit();
+  }
+  function setSide() { dlg.setAttribute('data-side', padSide); }
+  /* палец на экране — включаем кнопку, даже если система приняла устройство за обычный компьютер */
+  dlg.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') setTouch(true); }, true);
+  jumpBtn.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    try { jumpBtn.setPointerCapture(e.pointerId); } catch (x) {}
+    jumpBtn.classList.add('down');
+    if ((state === 'play' || state === 'coach') && navigator.vibrate) navigator.vibrate(8);
+    press();
+  });
+  function padUp() { jumpBtn.classList.remove('down'); }
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { jumpBtn.addEventListener(n, padUp); });
+  pad.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  sideBtn.addEventListener('click', function () {
+    padSide = padSide === 'left' ? 'right' : 'left';
+    P.store.set('padSide', padSide); setSide();
   });
 
   P.game = { open: open, close: close };
